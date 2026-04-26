@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EISC PANEL - Ultimate Edition</title>
+    <style>
+        /* --- এন্ট্রি অ্যানিমেশন লেয়ার --- */
+        #entry-screen {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: #000;
+            display: flex; justify-content: center; align-items: center;
+            z-index: 99999;
+            cursor: pointer;
+        }
+
+        .welcome-text {
+            color: #ffd700;
+            font-family: 'Impact', sans-serif;
+            font-size: 5rem;
+            letter-spacing: 10px;
+            text-transform: uppercase;
+            text-shadow: 0 0 20px #ff0000;
+            opacity: 0;
+            animation: fadeIn 1s forwards 0.5s, bloodBlast 1s forwards 2.5s;
+        }
+
+        @keyframes fadeIn { to { opacity: 1; transform: scale(1); } }
+        @keyframes bloodBlast {
+            0% { transform: scale(1); color: #ffd700; }
+            50% { color: #ff0000; transform: scale(1.5); opacity: 1; }
+            100% { transform: scale(50); opacity: 0; filter: blur(10px); }
+        }
+
+        .fade-out {
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.8s;
+            pointer-events: none;
+        }
+
+        /* --- মেইন ওয়েবসাইট ডিজাইন --- */
+        body {
+            font-family: 'Impact', sans-serif;
+            background-color: #050505;
+            color: #fff;
+            margin: 0; padding: 0;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: linear-gradient(180deg, #111, #000);
+            border-bottom: 5px solid #aa0000;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .school-logo {
+            width: 140px;
+            height: auto;
+            margin-bottom: 15px;
+            animation: logoPulse 2s infinite ease-in-out;
+            filter: drop-shadow(0 0 10px #ff0000);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        @keyframes logoPulse {
+            0% { transform: scale(1); filter: drop-shadow(0 0 10px #ff0000); }
+            50% { transform: scale(1.05); filter: drop-shadow(0 0 20px #ff0000); }
+            100% { transform: scale(1); filter: drop-shadow(0 0 10px #ff0000); }
+        }
+
+        header h1 {
+            color: #ffd700;
+            font-size: 5rem;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 10px;
+            animation: textGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes textGlow {
+            from { text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000; }
+            to { text-shadow: 0 0 30px #ff0000, 0 0 50px #ff0000; }
+        }
+
+        .container {
+            display: flex; flex-wrap: wrap;
+            justify-content: center; gap: 30px;
+            padding: 50px 20px;
+        }
+
+        .friend-card {
+            background: #111;
+            border: 2px solid #222;
+            width: 280px;
+            padding: 15px;
+            text-align: center;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .friend-card:hover { transform: scale(1.05); border-color: #ff0000; box-shadow: 0 0 15px rgba(255, 0, 0, 0.5); }
+
+        .friend-card h3 {
+            margin: 15px 0;
+            font-size: 1.5rem;
+            color: #fff;
+            animation: namePulse 2s infinite;
+        }
+
+        @keyframes namePulse {
+            0%, 100% { color: #fff; }
+            50% { color: #ffd700; text-shadow: 0 0 10px #ffd700; }
+        }
+
+        .friend-card img {
+            width: 100%; height: 380px;
+            object-fit: cover;
+            filter: grayscale(100%);
+            transition: 0.5s;
+        }
+
+        .friend-card:hover img { filter: grayscale(0%); }
+
+        .fb-btn {
+            display: block; margin-top: 15px;
+            padding: 12px;
+            border: 1px solid #aa0000;
+            color: #aa0000;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .fb-btn:hover { background: #aa0000; color: #000; }
+
+        footer { text-align: center; padding: 40px; color: #444; border-top: 1px solid #222; }
+    </style>
+</head>
+<body>
+
+<audio id="myAudio" loop>
+    <source src="videoplayback.weba" type="audio/webm">
+</audio>
+
+<div id="entry-screen" onclick="startPanel()">
+    <h1 class="welcome-text">EISC PANEL</h1>
+</div>
+
+<header>
+    <a href="https://www.facebook.com/EducareIdealSchoolandCollege" target="_blank">
+        <img src="educarelogofinal.png" alt="EISC LOGO" class="school-logo">
+    </a>
+    <h1>EISC PANEL</h1>
+    <p style="color: #888; letter-spacing: 5px;">THE ELITE BROTHERHOOD</p>
+</header>
+
+<div class="container">
+    <div class="friend-card"><img src="Pose 1.jpg"><h3>Tahmid Islam</h3><a href="https://www.facebook.com/tahmidislam007" target="_blank" class="fb-btn">Profile</a></div>
+    <div class="friend-card"><img src="rafin.jpg"><h3>Rafin Islam</h3><a href="https://www.facebook.com/rafin.islam.150474" target="_blank" class="fb-btn">Profile</a></div>
+    <div class="friend-card"><img src="Shojol.jpg"><h3>Sojol Pro</h3><a href="https://www.facebook.com/jr.s.j.l" target="_blank" class="fb-btn">Profile</a></div>
+    <div class="friend-card"><img src="Sajim.jpg"><h3>Sajim (XOXO)</h3><a href="https://www.facebook.com/sajim.islam.174131" target="_blank" class="fb-btn">Profile</a></div>
+    <div class="friend-card"><img src="mim.jpg"><h3>Khan Abdul Mim</h3><a href="https://www.facebook.com/khanabdulmim" target="_blank" class="fb-btn">Profile</a></div>
+    <div class="friend-card"><img src="Mahadi.jpg"><h3>Mahadi</h3><a href="https://www.facebook.com/profile.php?id=61583812863600" target="_blank" class="fb-btn">Profile</a></div>
+    <div class="friend-card"><img src="Fahim.jpg"><h3>Fahim Loskar</h3><a href="https://www.facebook.com/fahim202121" target="_blank" class="fb-btn">Profile</a></div>
+    <div class="friend-card"><img src="Burning.jpg"><h3>Burning Fahim</h3><a href="https://www.facebook.com/Md.f.fahim.1234" target="_blank" class="fb-btn">Profile</a></div>
+    <div class="friend-card"><img src="Abdullaj.jpg"><h3>Abdullah</h3><a href="https://www.facebook.com/mdabdullah369x" target="_blank" class="fb-btn">Profile</a></div>
+    <div class="friend-card"><img src="ahnaf.jpg"><h3>Ahnaf Thamid</h3><a href="https://www.facebook.com/ahanif.thamid.2024" target="_blank" class="fb-btn">Profile</a></div>
+    <div class="friend-card"><img src="Tahosin.jpg"><h3>Tahosin Nur</h3><a href="https://www.facebook.com/profile.php?id=100041019871383" target="_blank" class="fb-btn">Profile</a></div>
+    <div class="friend-card"><img src="Labib.jpg"><h3>Arafat labib</h3><a href="https://www.facebook.com/md.arafat.rahman.labib" target="_blank" class="fb-btn">Profile</a></div>
+    <div class="friend-card"><img src="Turjo.jfif"><h3>Itz Turzo</h3><a href="https://www.facebook.com/profile.php?id=61577395182363" target="_blank" class="fb-btn">Profile</a></div>
+    <div class="friend-card"><img src="Nirob.jpg"><h3>Nirob</h3><a href="https://www.facebook.com/md.meg.raj.2024" target="_blank" class="fb-btn">Profile</a></div>
+    <div class="friend-card"><img src="Shouriv.jpg"><h3>Sandip Shourov</h3><a href="https://www.facebook.com/sanid.ahmed.shourov" target="_blank" class="fb-btn">Profile</a></div>
+    <div class="friend-card"><img src="Sami.jpg"><h3>Sami</h3><a href="https://www.facebook.com/ssami.molla" target="_blank" class="fb-btn">Profile</a></div>
+    <div class="friend-card"><img src="mahi.jpg"><h3>MAHI</h3><a href="https://www.facebook.com/mahmudul.hasan.850444" target="_blank" class="fb-btn">Profile</a></div>
+    <div class="friend-card"><img src="Eashan.jpg"><h3>Eashan</h3><a href="https://www.facebook.com/md.tanvir.ahmed.eshan" target="_blank" class="fb-btn">Profile</a></div>
+    <div class="friend-card"><img src="Utchol.jpg"><h3>T R Uchsal</h3><a href="https://www.facebook.com/tr.uchsal" target="_blank" class="fb-btn">Profile</a></div>
+</div>
+
+<footer>&copy; 2026 EISC PANEL | CONTROLLED BY TAHMID ISLAM</footer>
+
+<script>
+    function startPanel() {
+        var audio = document.getElementById("myAudio");
+        
+        // মিউজিক চালু করা
+        audio.play().catch(function(error) {
+            console.log("Audio play failed:", error);
+        });
+
+        // এন্ট্রি স্ক্রিন সরানো
+        var screen = document.getElementById("entry-screen");
+        screen.classList.add("fade-out");
+        
+        setTimeout(function(){
+            screen.style.display = "none";
+        }, 1000);
+    }
+</script>
+
+</body>
+</html>
